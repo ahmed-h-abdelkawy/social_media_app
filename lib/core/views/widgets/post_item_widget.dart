@@ -1,0 +1,150 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:social_media_app/core/models/post_model.dart';
+
+class PostItemWidget extends StatelessWidget {
+  final PostModel post;
+
+  const PostItemWidget({super.key, required this.post});
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _PostHeader(post: post),
+            const SizedBox(height: 12),
+            Text(post.text, style: textTheme.bodyLarge),
+            if (post.imageUrl case final url?) ...[
+              const SizedBox(height: 12),
+              _PostImage(url: url),
+            ],
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                _PostStat(
+                  icon: Icons.thumb_up_outlined,
+                  count: post.likesCount,
+                  label: 'likes',
+                ),
+                const SizedBox(width: 24),
+                _PostStat(
+                  icon: Icons.comment_rounded,
+                  count: post.commentsCount,
+                  label: 'comments',
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PostHeader extends StatelessWidget {
+  final PostModel post;
+
+  const _PostHeader({required this.post});
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = Theme.of(context).colorScheme;
+    final avatarUrl = post.authorImageUrl;
+    final name = post.authorName.isEmpty ? 'Unknown' : post.authorName;
+
+    return Row(
+      children: [
+        CircleAvatar(
+          radius: 20,
+          backgroundColor: colorScheme.surfaceContainerHighest,
+          backgroundImage: avatarUrl == null
+              ? null
+              : CachedNetworkImageProvider(avatarUrl),
+          child: avatarUrl == null ? const Icon(Icons.person) : null,
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                name,
+                style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              Text(
+                DateFormat.jm().format(post.createdAt.toLocal()),
+                style: textTheme.labelMedium?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _PostImage extends StatelessWidget {
+  final String url;
+
+  const _PostImage({required this.url});
+
+  @override
+  Widget build(BuildContext context) {
+    final placeholderColor = Theme.of(context).colorScheme.surfaceContainerHighest;
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: AspectRatio(
+        aspectRatio: 16 / 9,
+        child: CachedNetworkImage(
+          imageUrl: url,
+          fit: BoxFit.cover,
+          memCacheWidth: 1080,
+          placeholder: (_, _) => ColoredBox(color: placeholderColor),
+          errorWidget: (_, _, _) => ColoredBox(
+            color: placeholderColor,
+            child: const Center(child: Icon(Icons.broken_image_outlined)),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PostStat extends StatelessWidget {
+  final IconData icon;
+  final int count;
+  final String label;
+
+  const _PostStat({required this.icon, required this.count, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    final formatted = NumberFormat.decimalPattern().format(count);
+
+    return Semantics(
+      label: '$formatted $label',
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 22),
+          const SizedBox(width: 6),
+          Text(formatted, style: Theme.of(context).textTheme.bodyLarge),
+        ],
+      ),
+    );
+  }
+}
