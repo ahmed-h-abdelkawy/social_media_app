@@ -3,9 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:social_media_app/features/home/cubit/create_post_cubit/create_post_cubit.dart';
 
 class CreatePostSubmitButton extends StatelessWidget {
-  const CreatePostSubmitButton({super.key, required this.controller});
-
   final TextEditingController controller;
+
+  const CreatePostSubmitButton({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {

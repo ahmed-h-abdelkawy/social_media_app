@@ -35,7 +35,5 @@ abstract final class PostColumns {
   static const String fileUrl = 'file_url';
   static const String author = 'profiles';
   static const String likes = 'post_likes';
-
-  /// اسم الـ foreign key اللي بيربط posts.author_id بـ profiles.id
   static const String authorRelation = 'profiles!posts_author_id_fkey';
 }

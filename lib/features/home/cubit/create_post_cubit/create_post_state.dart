@@ -3,17 +3,17 @@ part of 'create_post_cubit.dart';
 enum CreatePostStatus { idle, picking, submitting, success, failure }
 
 class CreatePostState extends Equatable {
+  final CreatePostStatus status;
+  final XFile? image;
+  final XFile? file;
+  final String? errorMessage;
+
   const CreatePostState({
     this.status = CreatePostStatus.idle,
     this.image,
     this.file,
     this.errorMessage,
   });
-
-  final CreatePostStatus status;
-  final XFile? image;
-  final XFile? file;
-  final String? errorMessage;
 
   bool get isBusy =>
       status == CreatePostStatus.picking || status == CreatePostStatus.submitting;

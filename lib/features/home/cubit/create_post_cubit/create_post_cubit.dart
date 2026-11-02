@@ -11,15 +11,15 @@ import 'package:social_media_app/features/home/services/home_services.dart';
 part 'create_post_state.dart';
 
 class CreatePostCubit extends Cubit<CreatePostState> {
+  final HomeServices _homeServices;
+  final FilePickersServices _pickerServices;
+
   CreatePostCubit({HomeServices? homeServices, FilePickersServices? pickerServices})
     : _homeServices = homeServices ?? HomeServices(),
       _pickerServices = pickerServices ?? FilePickersServices(),
       super(const CreatePostState());
 
-  final HomeServices _homeServices;
-  final FilePickersServices _pickerServices;
-
-  /// نفس الحد الموجود في check constraint في الداتابيز.
+  /// The same check constraint in Database
   static const int maxTextLength = 5000;
 
   static const _submitError = 'Could not publish your post. Please try again.';
@@ -79,9 +79,9 @@ class CreatePostCubit extends Cubit<CreatePostState> {
     }
   }
 
-  void removeImage() => emit(state.copyWith(clearImage: true));
+  void removeImage() => _emitIfOpen(state.copyWith(clearImage: true));
 
-  void removeFile() => emit(state.copyWith(clearFile: true));
+  void removeFile() => _emitIfOpen(state.copyWith(clearFile: true));
 
   // ---------------- Submit ----------------
 

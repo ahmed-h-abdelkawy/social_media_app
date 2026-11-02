@@ -3,10 +3,10 @@ import 'package:image_picker/image_picker.dart';
 
 /// كل دالة بترجع null لو المستخدم لغى الاختيار (مش خطأ).
 class FilePickersServices {
+  final ImagePicker _imagePicker;
+
   FilePickersServices({ImagePicker? imagePicker})
     : _imagePicker = imagePicker ?? ImagePicker();
-
-  final ImagePicker _imagePicker;
 
   static const int maxFileBytes = 10 * 1024 * 1024;
   static const double _maxImageWidth = 1920;

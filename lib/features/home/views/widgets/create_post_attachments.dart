@@ -44,10 +44,10 @@ class CreatePostAttachments extends StatelessWidget {
 }
 
 class _ImagePreview extends StatelessWidget {
-  const _ImagePreview({required this.image, required this.onRemove});
-
   final XFile image;
   final VoidCallback onRemove;
+
+  const _ImagePreview({required this.image, required this.onRemove});
 
   @override
   Widget build(BuildContext context) {
@@ -76,10 +76,10 @@ class _ImagePreview extends StatelessWidget {
 }
 
 class _FileChip extends StatelessWidget {
-  const _FileChip({required this.file, required this.onRemove});
-
   final XFile file;
   final VoidCallback onRemove;
+
+  const _FileChip({required this.file, required this.onRemove});
 
   @override
   Widget build(BuildContext context) {

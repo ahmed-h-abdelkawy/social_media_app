@@ -36,11 +36,11 @@ class CreatePostActions extends StatelessWidget {
 }
 
 class _ActionTile extends StatelessWidget {
-  const _ActionTile({required this.icon, required this.label, required this.onTap});
-
   final IconData icon;
   final String label;
   final VoidCallback? onTap;
+
+  const _ActionTile({required this.icon, required this.label, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

@@ -7,12 +7,12 @@ import 'package:social_media_app/features/home/models/post_request_body.dart';
 import 'package:social_media_app/features/home/models/story_model.dart';
 
 class HomeServices {
+  final DatabaseServices _database;
+  final StorageServices _storage;
+
   HomeServices({DatabaseServices? database, StorageServices? storage})
     : _database = database ?? SupabaseDatabaseServices(),
       _storage = storage ?? SupabaseStorageServices();
-
-  final DatabaseServices _database;
-  final StorageServices _storage;
 
   Future<List<StoryModel>> fetchStories({int limit = 20}) {
     return _database.fetchRows<StoryModel>(
