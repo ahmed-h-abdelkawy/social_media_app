@@ -18,10 +18,13 @@ final class PostsLoading extends PostsState {
 final class PostsLoaded extends PostsState {
   final List<PostModel> posts;
 
-  const PostsLoaded(this.posts);
+  /// بيزيد كل ما لايك يفشل، عشان الواجهة تعرض رسالة مرة واحدة لكل فشل.
+  final int failedLikeCount;
+
+  const PostsLoaded(this.posts, {this.failedLikeCount = 0});
 
   @override
-  List<Object?> get props => [posts];
+  List<Object?> get props => [posts, failedLikeCount];
 }
 
 final class PostsFailure extends PostsState {

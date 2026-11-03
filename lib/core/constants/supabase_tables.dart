@@ -23,6 +23,7 @@ abstract final class StoryColumns {
   static const String imageUrl = 'image_url';
   static const String authorId = 'author_id';
   static const String createdAt = 'created_at';
+
   static const String author = 'profiles';
 }
 
@@ -33,7 +34,17 @@ abstract final class PostColumns {
   static const String text = 'text';
   static const String imageUrl = 'image_url';
   static const String fileUrl = 'file_url';
+
   static const String author = 'profiles';
   static const String likes = 'post_likes';
   static const String authorRelation = 'profiles!posts_author_id_fkey';
+}
+
+abstract final class LikeColumns {
+  static const String postId = 'post_id';
+  static const String userId = 'user_id';
+  static const String createdAt = 'created_at';
+
+  static const String user = 'profiles';
+  static const String userRelation = 'profiles!post_likes_user_id_fkey';
 }

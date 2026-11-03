@@ -8,9 +8,10 @@ class PostModel extends Equatable {
   final String authorName;
   final String? authorImageUrl;
   final String? imageUrl;
+  final DateTime createdAt;
   final int likesCount;
   final int commentsCount;
-  final DateTime createdAt;
+  final bool isLikedByMe;
 
   const PostModel({
     required this.id,
@@ -22,6 +23,7 @@ class PostModel extends Equatable {
     this.imageUrl,
     this.likesCount = 0,
     this.commentsCount = 0,
+    this.isLikedByMe = false,
   });
 
   factory PostModel.fromMap(Map<String, dynamic> map) {
@@ -36,6 +38,21 @@ class PostModel extends Equatable {
       imageUrl: map[PostColumns.imageUrl] as String?,
       likesCount: _readCount(map[PostColumns.likes]),
       createdAt: DateTime.parse(map[PostColumns.createdAt] as String),
+    );
+  }
+
+  PostModel copyWith({int? likesCount, bool? isLikedByMe}) {
+    return PostModel(
+      id: id,
+      text: text,
+      authorId: authorId,
+      authorName: authorName,
+      authorImageUrl: authorImageUrl,
+      imageUrl: imageUrl,
+      likesCount: likesCount ?? this.likesCount,
+      commentsCount: commentsCount,
+      isLikedByMe: isLikedByMe ?? this.isLikedByMe,
+      createdAt: createdAt,
     );
   }
 
@@ -60,6 +77,7 @@ class PostModel extends Equatable {
     imageUrl,
     likesCount,
     commentsCount,
+    isLikedByMe,
     createdAt,
   ];
 }

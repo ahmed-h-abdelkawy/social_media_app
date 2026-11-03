@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:math' show max;
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,12 +20,13 @@ class PostsCubit extends Cubit<PostsState> {
 
   bool _isFetching = false;
 
+  /// البوستات اللي طلب اللايك بتاعها لسه شغال، عشان الضغط المتكرر ميبعتش طلبات متداخلة.
+  final Set<String> _pendingLikes = {};
+
   void _emitIfOpen(PostsState state) {
     if (!isClosed) emit(state);
   }
 
-  /// [silent] = true: لو في بوستات معروضة، بنحدّثها من غير spinner
-  /// ومن غير ما نمسحها لو الطلب فشل.
   Future<void> fetchPosts({bool silent = false}) async {
     if (_isFetching) return;
     _isFetching = true;
@@ -46,4 +48,63 @@ class PostsCubit extends Cubit<PostsState> {
   }
 
   Future<void> refresh() => fetchPosts(silent: true);
+
+  // ---------------- Likes ----------------
+
+  /// Optimistic update: الواجهة بتتغير فورًا، ولو الطلب فشل بنرجّعها.
+  Future<void> toggleLike(String postId) async {
+    final current = state;
+    if (current is! PostsLoaded) return;
+    if (!_pendingLikes.add(postId)) return;
+
+    final post = current.posts.where((p) => p.id == postId).firstOrNull;
+    if (post == null) {
+      _pendingLikes.remove(postId);
+      return;
+    }
+
+    final shouldLike = !post.isLikedByMe;
+    _emitIfOpen(_withLike(current, postId, shouldLike));
+
+    try {
+      await _homeServices.setLike(postId: postId, liked: shouldLike);
+    } on DatabaseException {
+      _rollbackLike(postId, attemptedLike: shouldLike);
+    } catch (e, st) {
+      log('toggleLike failed', error: e, stackTrace: st);
+      _rollbackLike(postId, attemptedLike: shouldLike);
+    } finally {
+      _pendingLikes.remove(postId);
+    }
+  }
+
+  void _rollbackLike(String postId, {required bool attemptedLike}) {
+    final latest = state;
+    if (latest is! PostsLoaded) return;
+    _emitIfOpen(_withLike(latest, postId, !attemptedLike, failed: true));
+  }
+
+  /// بتعدّل بوست واحد بس، ولو حالته هي هي مبتغيّرش حاجة.
+  PostsLoaded _withLike(
+    PostsLoaded base,
+    String postId,
+    bool liked, {
+    bool failed = false,
+  }) {
+    final posts = [
+      for (final post in base.posts)
+        if (post.id == postId && post.isLikedByMe != liked)
+          post.copyWith(
+            isLikedByMe: liked,
+            likesCount: max(0, post.likesCount + (liked ? 1 : -1)),
+          )
+        else
+          post,
+    ];
+
+    return PostsLoaded(
+      posts,
+      failedLikeCount: base.failedLikeCount + (failed ? 1 : 0),
+    );
+  }
 }

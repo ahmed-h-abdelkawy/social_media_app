@@ -5,8 +5,15 @@ import 'package:social_media_app/core/models/post_model.dart';
 
 class PostItemWidget extends StatelessWidget {
   final PostModel post;
+  final VoidCallback? onLikeTap;
+  final VoidCallback? onLikesCountTap;
 
-  const PostItemWidget({super.key, required this.post});
+  const PostItemWidget({
+    super.key,
+    required this.post,
+    this.onLikeTap,
+    this.onLikesCountTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,17 +32,18 @@ class PostItemWidget extends StatelessWidget {
               const SizedBox(height: 12),
               _PostImage(url: url),
             ],
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
             Row(
               children: [
-                _PostStat(
-                  icon: Icons.thumb_up_outlined,
+                _LikeAction(
+                  isLiked: post.isLikedByMe,
                   count: post.likesCount,
-                  label: 'likes',
+                  onLikeTap: onLikeTap,
+                  onCountTap: onLikesCountTap,
                 ),
-                const SizedBox(width: 24),
+                const SizedBox(width: 16),
                 _PostStat(
-                  icon: Icons.comment_rounded,
+                  icon: Icons.mode_comment_outlined,
                   count: post.commentsCount,
                   label: 'comments',
                 ),
@@ -119,6 +127,48 @@ class _PostImage extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// نقطتين ضغط منفصلتين: الأيقونة بتعمل لايك/شيل لايك، والرقم بيفتح قايمة الناس.
+class _LikeAction extends StatelessWidget {
+  final bool isLiked;
+  final int count;
+  final VoidCallback? onLikeTap;
+  final VoidCallback? onCountTap;
+
+  const _LikeAction({
+    required this.isLiked,
+    required this.count,
+    this.onLikeTap,
+    this.onCountTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final formatted = NumberFormat.decimalPattern().format(count);
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        IconButton(
+          tooltip: isLiked ? 'Unlike' : 'Like',
+          isSelected: isLiked,
+          onPressed: onLikeTap,
+          icon: const Icon(Icons.thumb_up_alt_outlined),
+          selectedIcon: Icon(Icons.thumb_up_alt, color: theme.colorScheme.primary),
+        ),
+        InkWell(
+          onTap: onCountTap,
+          borderRadius: BorderRadius.circular(8),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+            child: Text(formatted, style: theme.textTheme.bodyLarge),
+          ),
+        ),
+      ],
     );
   }
 }
