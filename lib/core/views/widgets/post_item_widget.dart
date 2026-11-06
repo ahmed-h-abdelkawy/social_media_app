@@ -4,16 +4,18 @@ import 'package:intl/intl.dart';
 import 'package:social_media_app/core/models/post_model.dart';
 
 class PostItemWidget extends StatelessWidget {
-  final PostModel post;
-  final VoidCallback? onLikeTap;
-  final VoidCallback? onLikesCountTap;
-
   const PostItemWidget({
     super.key,
     required this.post,
     this.onLikeTap,
     this.onLikesCountTap,
+    this.onCommentsTap,
   });
+
+  final PostModel post;
+  final VoidCallback? onLikeTap;
+  final VoidCallback? onLikesCountTap;
+  final VoidCallback? onCommentsTap;
 
   @override
   Widget build(BuildContext context) {
@@ -41,11 +43,12 @@ class PostItemWidget extends StatelessWidget {
                   onLikeTap: onLikeTap,
                   onCountTap: onLikesCountTap,
                 ),
-                const SizedBox(width: 16),
+                const SizedBox(width: 8),
                 _PostStat(
                   icon: Icons.mode_comment_outlined,
                   count: post.commentsCount,
                   label: 'comments',
+                  onTap: onCommentsTap,
                 ),
               ],
             ),
@@ -57,9 +60,9 @@ class PostItemWidget extends StatelessWidget {
 }
 
 class _PostHeader extends StatelessWidget {
-  final PostModel post;
-
   const _PostHeader({required this.post});
+
+  final PostModel post;
 
   @override
   Widget build(BuildContext context) {
@@ -104,9 +107,9 @@ class _PostHeader extends StatelessWidget {
 }
 
 class _PostImage extends StatelessWidget {
-  final String url;
-
   const _PostImage({required this.url});
+
+  final String url;
 
   @override
   Widget build(BuildContext context) {
@@ -133,17 +136,17 @@ class _PostImage extends StatelessWidget {
 
 /// نقطتين ضغط منفصلتين: الأيقونة بتعمل لايك/شيل لايك، والرقم بيفتح قايمة الناس.
 class _LikeAction extends StatelessWidget {
-  final bool isLiked;
-  final int count;
-  final VoidCallback? onLikeTap;
-  final VoidCallback? onCountTap;
-
   const _LikeAction({
     required this.isLiked,
     required this.count,
     this.onLikeTap,
     this.onCountTap,
   });
+
+  final bool isLiked;
+  final int count;
+  final VoidCallback? onLikeTap;
+  final VoidCallback? onCountTap;
 
   @override
   Widget build(BuildContext context) {
@@ -174,11 +177,17 @@ class _LikeAction extends StatelessWidget {
 }
 
 class _PostStat extends StatelessWidget {
+  const _PostStat({
+    required this.icon,
+    required this.count,
+    required this.label,
+    this.onTap,
+  });
+
   final IconData icon;
   final int count;
   final String label;
-
-  const _PostStat({required this.icon, required this.count, required this.label});
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -186,14 +195,23 @@ class _PostStat extends StatelessWidget {
 
     return Semantics(
       label: '$formatted $label',
+      button: onTap != null,
+      onTap: onTap,
       excludeSemantics: true,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 22),
-          const SizedBox(width: 6),
-          Text(formatted, style: Theme.of(context).textTheme.bodyLarge),
-        ],
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 22),
+              const SizedBox(width: 6),
+              Text(formatted, style: Theme.of(context).textTheme.bodyLarge),
+            ],
+          ),
+        ),
       ),
     );
   }

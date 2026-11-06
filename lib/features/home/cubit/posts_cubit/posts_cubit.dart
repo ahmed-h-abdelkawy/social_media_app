@@ -107,4 +107,21 @@ class PostsCubit extends Cubit<PostsState> {
       failedLikeCount: base.failedLikeCount + (failed ? 1 : 0),
     );
   }
+
+  // ---------------- Comments ----------------
+
+  void commentAdded(String postId) {
+    final current = state;
+    if (current is! PostsLoaded) return;
+
+    _emitIfOpen(
+      PostsLoaded([
+        for (final post in current.posts)
+          if (post.id == postId)
+            post.copyWith(commentsCount: post.commentsCount + 1)
+          else
+            post,
+      ], failedLikeCount: current.failedLikeCount),
+    );
+  }
 }

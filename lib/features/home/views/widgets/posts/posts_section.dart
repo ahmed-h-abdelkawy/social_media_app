@@ -3,7 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:social_media_app/core/utils/responsive.dart';
 import 'package:social_media_app/core/views/widgets/post_item_widget.dart';
 import 'package:social_media_app/features/home/cubit/posts_cubit/posts_cubit.dart';
-import 'package:social_media_app/features/home/views/widgets/post_likers_sheet.dart';
+import 'package:social_media_app/features/home/views/widgets/comments/comments_sheet.dart';
+import 'package:social_media_app/features/home/views/widgets/posts/post_likers_sheet.dart';
 
 class PostsSection extends StatelessWidget {
   const PostsSection({super.key});
@@ -61,6 +62,7 @@ class PostsSection extends StatelessWidget {
                   onLikesCountTap: post.likesCount == 0
                       ? null
                       : () => showPostLikersSheet(context, post.id),
+                  onCommentsTap: () => showCommentsSheet(context, post.id),
                 );
               },
             ),

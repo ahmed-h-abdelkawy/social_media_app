@@ -5,11 +5,11 @@ import 'package:social_media_app/core/utils/responsive.dart';
 import 'package:social_media_app/core/views/widgets/content_constrained.dart';
 import 'package:social_media_app/features/auth/cubit/current_user_cubit/current_user_cubit.dart';
 import 'package:social_media_app/features/home/cubit/create_post_cubit/create_post_cubit.dart';
-import 'package:social_media_app/features/home/views/widgets/create_post_actions.dart';
-import 'package:social_media_app/features/home/views/widgets/create_post_attachments.dart';
-import 'package:social_media_app/features/home/views/widgets/create_post_author_row.dart';
-import 'package:social_media_app/features/home/views/widgets/create_post_submit_button.dart';
-import 'package:social_media_app/features/home/views/widgets/create_post_text_field.dart';
+import 'package:social_media_app/features/home/views/widgets/create_post/create_post_actions.dart';
+import 'package:social_media_app/features/home/views/widgets/create_post/create_post_attachments.dart';
+import 'package:social_media_app/features/home/views/widgets/create_post/create_post_author_row.dart';
+import 'package:social_media_app/features/home/views/widgets/create_post/create_post_submit_button.dart';
+import 'package:social_media_app/features/home/views/widgets/create_post/create_post_text_field.dart';
 
 class CreatePostPage extends StatefulWidget {
   const CreatePostPage({super.key});

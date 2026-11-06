@@ -10,11 +10,15 @@ part 'post_likers_state.dart';
 
 class PostLikersCubit extends Cubit<PostLikersState> {
   final String postId;
+  final int limit;
   final HomeServices _homeServices;
 
-  PostLikersCubit({required this.postId, HomeServices? homeServices})
-    : _homeServices = homeServices ?? HomeServices(),
-      super(const PostLikersLoading());
+  PostLikersCubit({
+    required this.postId,
+    this.limit = 50,
+    HomeServices? homeServices,
+  }) : _homeServices = homeServices ?? HomeServices(),
+       super(const PostLikersLoading());
 
   static const _loadError = 'Could not load the list. Please try again.';
 
@@ -23,9 +27,9 @@ class PostLikersCubit extends Cubit<PostLikersState> {
   }
 
   Future<void> load() async {
-    _emitIfOpen(const PostLikersLoading());
+    emit(const PostLikersLoading());
     try {
-      final likers = await _homeServices.fetchPostLikers(postId);
+      final likers = await _homeServices.fetchPostLikers(postId, limit: limit);
       _emitIfOpen(PostLikersLoaded(likers));
     } on DatabaseException {
       _emitIfOpen(const PostLikersFailure(_loadError));

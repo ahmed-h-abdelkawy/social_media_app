@@ -5,8 +5,8 @@ import 'package:social_media_app/core/views/widgets/content_constrained.dart';
 import 'package:social_media_app/features/home/cubit/posts_cubit/posts_cubit.dart';
 import 'package:social_media_app/features/home/views/widgets/home_page_header.dart';
 import 'package:social_media_app/features/home/views/widgets/post_writing_card.dart';
-import 'package:social_media_app/features/home/views/widgets/posts_section.dart';
-import 'package:social_media_app/features/home/views/widgets/stories_section.dart';
+import 'package:social_media_app/features/home/views/widgets/posts/posts_section.dart';
+import 'package:social_media_app/features/home/views/widgets/stories/stories_section.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});

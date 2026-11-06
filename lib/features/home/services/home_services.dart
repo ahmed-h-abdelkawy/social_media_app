@@ -47,7 +47,8 @@ class HomeServices {
           '${PostColumns.authorId}, ${PostColumns.text}, '
           '${PostColumns.imageUrl}, '
           '${PostColumns.authorRelation}(${ProfileColumns.name}, ${ProfileColumns.imageUrl}), '
-          '${PostColumns.likes}(count)',
+          '${PostColumns.likes}(count), '
+          '${PostColumns.comments}(count)',
       query: (q) => q.order(PostColumns.createdAt, ascending: false).limit(limit),
     );
 

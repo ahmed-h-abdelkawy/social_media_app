@@ -8,10 +8,10 @@ class PostModel extends Equatable {
   final String authorName;
   final String? authorImageUrl;
   final String? imageUrl;
-  final DateTime createdAt;
   final int likesCount;
   final int commentsCount;
   final bool isLikedByMe;
+  final DateTime createdAt;
 
   const PostModel({
     required this.id,
@@ -37,11 +37,12 @@ class PostModel extends Equatable {
       authorImageUrl: author?[ProfileColumns.imageUrl] as String?,
       imageUrl: map[PostColumns.imageUrl] as String?,
       likesCount: _readCount(map[PostColumns.likes]),
+      commentsCount: _readCount(map[PostColumns.comments]),
       createdAt: DateTime.parse(map[PostColumns.createdAt] as String),
     );
   }
 
-  PostModel copyWith({int? likesCount, bool? isLikedByMe}) {
+  PostModel copyWith({int? likesCount, int? commentsCount, bool? isLikedByMe}) {
     return PostModel(
       id: id,
       text: text,
@@ -50,13 +51,12 @@ class PostModel extends Equatable {
       authorImageUrl: authorImageUrl,
       imageUrl: imageUrl,
       likesCount: likesCount ?? this.likesCount,
-      commentsCount: commentsCount,
+      commentsCount: commentsCount ?? this.commentsCount,
       isLikedByMe: isLikedByMe ?? this.isLikedByMe,
       createdAt: createdAt,
     );
   }
 
-  /// Supabase بيرجّع aggregate الـ count كده: [{count: 5}]
   static int _readCount(Object? relation) {
     if (relation is List && relation.isNotEmpty) {
       final first = relation.first;
