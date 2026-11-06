@@ -17,7 +17,6 @@ class CommentsCubit extends Cubit<CommentsState> {
     : _commentsServices = commentsServices ?? CommentsServices(),
       super(const CommentsState());
 
-  /// نفس الحد الموجود في check constraint في الداتابيز.
   static const int maxTextLength = 1000;
 
   static const _loadError = 'Could not load comments. Please try again.';
