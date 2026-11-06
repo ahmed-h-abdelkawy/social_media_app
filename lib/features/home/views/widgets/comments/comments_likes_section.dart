@@ -9,9 +9,9 @@ import 'package:social_media_app/features/home/cubit/posts_cubit/posts_cubit.dar
 import 'package:social_media_app/features/home/views/widgets/posts/post_likers_sheet.dart';
 
 class CommentsLikesSection extends StatelessWidget {
-  const CommentsLikesSection({super.key, required this.postId});
-
   final String postId;
+
+  const CommentsLikesSection({super.key, required this.postId});
 
   static const int _previewLimit = 5;
 

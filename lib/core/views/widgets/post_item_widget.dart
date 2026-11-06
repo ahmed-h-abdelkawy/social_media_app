@@ -4,6 +4,11 @@ import 'package:intl/intl.dart';
 import 'package:social_media_app/core/models/post_model.dart';
 
 class PostItemWidget extends StatelessWidget {
+  final PostModel post;
+  final VoidCallback? onLikeTap;
+  final VoidCallback? onLikesCountTap;
+  final VoidCallback? onCommentsTap;
+
   const PostItemWidget({
     super.key,
     required this.post,
@@ -11,11 +16,6 @@ class PostItemWidget extends StatelessWidget {
     this.onLikesCountTap,
     this.onCommentsTap,
   });
-
-  final PostModel post;
-  final VoidCallback? onLikeTap;
-  final VoidCallback? onLikesCountTap;
-  final VoidCallback? onCommentsTap;
 
   @override
   Widget build(BuildContext context) {
@@ -60,9 +60,9 @@ class PostItemWidget extends StatelessWidget {
 }
 
 class _PostHeader extends StatelessWidget {
-  const _PostHeader({required this.post});
-
   final PostModel post;
+
+  const _PostHeader({required this.post});
 
   @override
   Widget build(BuildContext context) {
@@ -107,9 +107,9 @@ class _PostHeader extends StatelessWidget {
 }
 
 class _PostImage extends StatelessWidget {
-  const _PostImage({required this.url});
-
   final String url;
+
+  const _PostImage({required this.url});
 
   @override
   Widget build(BuildContext context) {
@@ -134,19 +134,18 @@ class _PostImage extends StatelessWidget {
   }
 }
 
-/// نقطتين ضغط منفصلتين: الأيقونة بتعمل لايك/شيل لايك، والرقم بيفتح قايمة الناس.
 class _LikeAction extends StatelessWidget {
+  final bool isLiked;
+  final int count;
+  final VoidCallback? onLikeTap;
+  final VoidCallback? onCountTap;
+
   const _LikeAction({
     required this.isLiked,
     required this.count,
     this.onLikeTap,
     this.onCountTap,
   });
-
-  final bool isLiked;
-  final int count;
-  final VoidCallback? onLikeTap;
-  final VoidCallback? onCountTap;
 
   @override
   Widget build(BuildContext context) {
@@ -177,17 +176,17 @@ class _LikeAction extends StatelessWidget {
 }
 
 class _PostStat extends StatelessWidget {
+  final IconData icon;
+  final int count;
+  final String label;
+  final VoidCallback? onTap;
+
   const _PostStat({
     required this.icon,
     required this.count,
     required this.label,
     this.onTap,
   });
-
-  final IconData icon;
-  final int count;
-  final String label;
-  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {

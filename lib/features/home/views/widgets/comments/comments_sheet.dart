@@ -7,8 +7,6 @@ import 'package:social_media_app/features/home/views/widgets/comments/comment_co
 import 'package:social_media_app/features/home/views/widgets/comments/comments_likes_section.dart';
 import 'package:social_media_app/features/home/views/widgets/comments/comments_list_section.dart';
 
-/// الشيت بتتفتح فوق الـ Navigator، فمش تحت BlocProvider بتاع الصفحة.
-/// عشان كده بنعدّي PostsCubit بـ BlocProvider.value.
 Future<void> showCommentsSheet(BuildContext context, String postId) {
   final postsCubit = context.read<PostsCubit>();
 
@@ -29,9 +27,9 @@ Future<void> showCommentsSheet(BuildContext context, String postId) {
 }
 
 class CommentsSheet extends StatelessWidget {
-  const CommentsSheet({super.key, required this.postId});
-
   final String postId;
+
+  const CommentsSheet({super.key, required this.postId});
 
   static const double _heightFactor = 0.85;
 

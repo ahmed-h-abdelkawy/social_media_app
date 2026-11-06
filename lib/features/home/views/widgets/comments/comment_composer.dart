@@ -6,9 +6,9 @@ import 'package:social_media_app/features/home/cubit/comments_cubit/comments_cub
 import 'package:social_media_app/features/home/cubit/posts_cubit/posts_cubit.dart';
 
 class CommentComposer extends StatefulWidget {
-  const CommentComposer({super.key, required this.postId});
-
   final String postId;
+
+  const CommentComposer({super.key, required this.postId});
 
   @override
   State<CommentComposer> createState() => _CommentComposerState();
@@ -90,10 +90,10 @@ class _CommentComposerState extends State<CommentComposer> {
 }
 
 class _SendButton extends StatelessWidget {
-  const _SendButton({required this.controller, required this.onSend});
-
   final TextEditingController controller;
   final VoidCallback onSend;
+
+  const _SendButton({required this.controller, required this.onSend});
 
   @override
   Widget build(BuildContext context) {

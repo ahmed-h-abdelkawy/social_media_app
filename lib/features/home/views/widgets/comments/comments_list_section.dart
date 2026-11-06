@@ -54,9 +54,9 @@ class CommentsListSection extends StatelessWidget {
 }
 
 class _CommentTile extends StatelessWidget {
-  const _CommentTile({super.key, required this.comment});
-
   final CommentModel comment;
+
+  const _CommentTile({super.key, required this.comment});
 
   @override
   Widget build(BuildContext context) {
@@ -107,9 +107,9 @@ class _CommentTile extends StatelessWidget {
 }
 
 class _CommentsError extends StatelessWidget {
-  const _CommentsError({required this.message});
-
   final String message;
+
+  const _CommentsError({required this.message});
 
   @override
   Widget build(BuildContext context) {
