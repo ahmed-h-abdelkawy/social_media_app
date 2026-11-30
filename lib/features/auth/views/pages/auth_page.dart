@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:social_media_app/core/constants/app_assets.dart';
 import 'package:social_media_app/core/utils/responsive.dart';
+import 'package:social_media_app/core/views/widgets/app_logo.dart';
 import 'package:social_media_app/core/views/widgets/content_constrained.dart';
 import 'package:social_media_app/features/auth/cubit/auth_cubit/auth_cubit.dart';
 import 'package:social_media_app/features/auth/views/widgets/login_view.dart';
@@ -39,7 +39,7 @@ class AuthView extends StatelessWidget {
               child: Column(
                 children: [
                   const SizedBox(height: 35),
-                  Image.asset(AppAssets.logo, height: 48, fit: BoxFit.contain),
+                  const AppLogo(height: 48),
                   const SizedBox(height: 35),
                   TabBar(
                     tabs: tabs,

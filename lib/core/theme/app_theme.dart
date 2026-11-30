@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:social_media_app/core/theme/app_colors.dart';
+import 'package:social_media_app/core/theme/app_colors_extension.dart';
 
 abstract final class AppTheme {
   static const BorderRadius _borderRadius = BorderRadius.all(Radius.circular(8));
@@ -11,66 +12,109 @@ abstract final class AppTheme {
     );
   }
 
-  static final ThemeData lightTheme = ThemeData(
-    colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
-    scaffoldBackgroundColor: AppColors.background,
-
-    inputDecorationTheme: InputDecorationTheme(
-      border: _border(AppColors.border),
-      enabledBorder: _border(AppColors.border),
-      focusedBorder: _border(AppColors.primary, width: 2),
-      errorBorder: _border(AppColors.error),
-      focusedErrorBorder: _border(AppColors.error, width: 2),
-      disabledBorder: _border(AppColors.border),
-    ),
-
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.primary,
-        foregroundColor: AppColors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        textStyle: const TextStyle(fontWeight: FontWeight.w600),
-      ),
-    ),
-
-    navigationBarTheme: NavigationBarThemeData(
-      iconTheme: WidgetStateProperty.resolveWith((states) {
-        return IconThemeData(
-          color: states.contains(WidgetState.selected)
-              ? AppColors.primary
-              : AppColors.grey,
-        );
-      }),
-      backgroundColor: Colors.white,
-      indicatorColor: AppColors.primary.withValues(alpha: 0.12),
-      labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
-      height: 64,
-    ),
-
-    navigationRailTheme: NavigationRailThemeData(
-      selectedIconTheme: const IconThemeData(color: AppColors.primary),
-      unselectedIconTheme: const IconThemeData(color: AppColors.grey),
-      backgroundColor: Colors.white,
-      indicatorColor: AppColors.primary.withValues(alpha: 0.12),
-    ),
-
-    cardTheme: CardThemeData(
-      color: AppColors.white,
-      elevation: 0,
-      margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: AppColors.border),
-      ),
-    ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.white,
-      foregroundColor: AppColors.black,
-      elevation: 0,
-      scrolledUnderElevation: 0,
-      surfaceTintColor: Colors.transparent,
-      centerTitle: false,
-    ),
+  static final ThemeData lightTheme = _build(
+    scheme: ColorScheme.fromSeed(seedColor: AppColors.primary)
+        .copyWith(surface: AppColors.white, onSurface: AppColors.black),
+    primary: AppColors.primary,
+    onPrimary: AppColors.white,
+    background: AppColors.background,
+    colors: AppColorsExtension.light,
   );
+
+  static final ThemeData darkTheme = _build(
+    scheme:
+        ColorScheme.fromSeed(
+          seedColor: AppColors.primary,
+          brightness: Brightness.dark,
+        ).copyWith(
+          primary: AppColors.darkPrimary,
+          surface: AppColors.darkSurface,
+          onSurface: AppColors.white,
+        ),
+    primary: AppColors.darkPrimary,
+    onPrimary: AppColors.white,
+    background: AppColors.darkBackground,
+    colors: AppColorsExtension.dark,
+  );
+
+  static ThemeData _build({
+    required ColorScheme scheme,
+    required Color primary,
+    required Color onPrimary,
+    required Color background,
+    required AppColorsExtension colors,
+  }) {
+    return ThemeData(
+      colorScheme: scheme,
+      scaffoldBackgroundColor: background,
+      extensions: [colors],
+
+      inputDecorationTheme: InputDecorationTheme(
+        border: _border(colors.border),
+        enabledBorder: _border(colors.border),
+        focusedBorder: _border(primary, width: 2),
+        errorBorder: _border(colors.error),
+        focusedErrorBorder: _border(colors.error, width: 2),
+        disabledBorder: _border(colors.border),
+      ),
+
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: primary,
+          foregroundColor: onPrimary,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          textStyle: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+      ),
+
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: primary,
+          side: BorderSide(color: primary),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+          textStyle: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+      ),
+
+      navigationBarTheme: NavigationBarThemeData(
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          return IconThemeData(
+            color: states.contains(WidgetState.selected) ? primary : colors.grey,
+          );
+        }),
+        backgroundColor: scheme.surface,
+        indicatorColor: primary.withValues(alpha: 0.12),
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
+        height: 64,
+      ),
+
+      navigationRailTheme: NavigationRailThemeData(
+        selectedIconTheme: IconThemeData(color: primary),
+        unselectedIconTheme: IconThemeData(color: colors.grey),
+        backgroundColor: scheme.surface,
+        indicatorColor: primary.withValues(alpha: 0.12),
+      ),
+
+      cardTheme: CardThemeData(
+        color: scheme.surface,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(color: colors.border),
+        ),
+      ),
+
+      appBarTheme: AppBarTheme(
+        backgroundColor: scheme.surface,
+        foregroundColor: scheme.onSurface,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        surfaceTintColor: Colors.transparent,
+        centerTitle: false,
+      ),
+    );
+  }
 }

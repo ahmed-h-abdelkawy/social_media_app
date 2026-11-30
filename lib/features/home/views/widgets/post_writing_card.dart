@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:social_media_app/core/router/app_routes.dart';
-import 'package:social_media_app/core/theme/app_colors.dart';
+import 'package:social_media_app/core/theme/app_colors_extension.dart';
 import 'package:social_media_app/core/views/widgets/user_avatar.dart';
 import 'package:social_media_app/features/auth/cubit/current_user_cubit/current_user_cubit.dart';
-import 'package:social_media_app/features/home/cubit/posts_cubit/posts_cubit.dart';
+import 'package:social_media_app/features/posts/cubit/posts_cubit/posts_cubit.dart';
 
 class PostWritingCard extends StatelessWidget {
   const PostWritingCard({super.key});
@@ -31,9 +31,9 @@ class _PostWritingCardView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     final hintStyle = Theme.of(context).textTheme.bodyLarge
-        ?.copyWith(color: AppColors.grey);
-
+        ?.copyWith(color: colors.grey);
     final imageUrl = context.select<CurrentUserCubit, String?>(
       (cubit) => switch (cubit.state) {
         CurrentUserLoaded(:final user) => user.imageUrl,
@@ -42,8 +42,11 @@ class _PostWritingCardView extends StatelessWidget {
     );
 
     return Material(
-      color: AppColors.babyBlueSurface,
-      borderRadius: BorderRadius.circular(12),
+      color: colors.babyBlueSurface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: colors.border),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => _openCreatePost(context),
@@ -89,18 +92,18 @@ class _PostWritingCardView extends StatelessWidget {
 }
 
 class _ActionLabel extends StatelessWidget {
-  const _ActionLabel({required this.icon, required this.label, required this.style});
-
   final IconData icon;
   final String label;
   final TextStyle? style;
+
+  const _ActionLabel({required this.icon, required this.label, required this.style});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, color: AppColors.babyBlue),
+        Icon(icon, color: context.appColors.babyBlue),
         const SizedBox(width: 5),
         Text(label, style: style),
       ],

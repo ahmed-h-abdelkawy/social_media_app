@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:social_media_app/core/constants/app_assets.dart';
 import 'package:social_media_app/core/utils/responsive.dart';
+import 'package:social_media_app/core/views/widgets/app_logo.dart';
+import 'package:social_media_app/features/stories/views/widgets/add_story_button.dart';
 
 class HomePageHeader extends StatelessWidget {
   const HomePageHeader({super.key});
@@ -14,13 +15,10 @@ class HomePageHeader extends StatelessWidget {
         Expanded(
           child: Align(
             alignment: AlignmentDirectional.centerStart,
-            child: Image.asset(
-              AppAssets.logo,
-              height: logoHeight,
-              fit: BoxFit.contain,
-            ),
+            child: AppLogo(height: logoHeight),
           ),
         ),
+        const AddStoryButton(),
         IconButton(
           tooltip: 'Search',
           onPressed: () {},

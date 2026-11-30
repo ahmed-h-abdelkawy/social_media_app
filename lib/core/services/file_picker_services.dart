@@ -1,7 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:image_picker/image_picker.dart';
 
-/// كل دالة بترجع null لو المستخدم لغى الاختيار (مش خطأ).
 class FilePickersServices {
   final ImagePicker _imagePicker;
 

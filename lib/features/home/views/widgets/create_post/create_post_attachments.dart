@@ -49,16 +49,22 @@ class _ImagePreview extends StatelessWidget {
 
   const _ImagePreview({required this.image, required this.onRemove});
 
+  static const double _maxHeight = 360;
+
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(12),
-      child: AspectRatio(
-        aspectRatio: 16 / 9,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxHeight: _maxHeight),
         child: Stack(
-          fit: StackFit.expand,
           children: [
-            Image.file(File(image.path), fit: BoxFit.cover, cacheWidth: 1080),
+            Image.file(
+              File(image.path),
+              width: double.infinity,
+              fit: BoxFit.contain,
+              cacheWidth: 1080,
+            ),
             PositionedDirectional(
               top: 8,
               end: 8,

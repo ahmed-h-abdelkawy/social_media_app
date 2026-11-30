@@ -19,7 +19,6 @@ typedef UploadedFile = ({String path, String url});
 abstract interface class StorageServices {
   Future<UploadedFile> upload({required String bucket, required XFile file});
 
-  /// بتحاول تمسح، ومبترميش error لو فشلت.
   Future<void> removeQuietly({required String bucket, required List<String> paths});
 }
 

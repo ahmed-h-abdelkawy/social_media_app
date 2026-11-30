@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:social_media_app/core/constants/supabase_tables.dart';
+import 'package:social_media_app/core/utils/postgrest_helpers.dart';
 
 class PostModel extends Equatable {
   final String id;
@@ -8,6 +9,8 @@ class PostModel extends Equatable {
   final String authorName;
   final String? authorImageUrl;
   final String? imageUrl;
+  final int? imageWidth;
+  final int? imageHeight;
   final int likesCount;
   final int commentsCount;
   final bool isLikedByMe;
@@ -21,10 +24,19 @@ class PostModel extends Equatable {
     required this.createdAt,
     this.authorImageUrl,
     this.imageUrl,
+    this.imageWidth,
+    this.imageHeight,
     this.likesCount = 0,
     this.commentsCount = 0,
     this.isLikedByMe = false,
   });
+
+  double? get imageAspectRatio {
+    final width = imageWidth;
+    final height = imageHeight;
+    if (width == null || height == null || height <= 0) return null;
+    return width / height;
+  }
 
   factory PostModel.fromMap(Map<String, dynamic> map) {
     final author = map[PostColumns.author] as Map<String, dynamic>?;
@@ -36,8 +48,10 @@ class PostModel extends Equatable {
       authorName: (author?[ProfileColumns.name] as String?) ?? '',
       authorImageUrl: author?[ProfileColumns.imageUrl] as String?,
       imageUrl: map[PostColumns.imageUrl] as String?,
-      likesCount: _readCount(map[PostColumns.likes]),
-      commentsCount: _readCount(map[PostColumns.comments]),
+      imageWidth: (map[PostColumns.imageWidth] as num?)?.toInt(),
+      imageHeight: (map[PostColumns.imageHeight] as num?)?.toInt(),
+      likesCount: readEmbeddedCount(map[PostColumns.likes]),
+      commentsCount: readEmbeddedCount(map[PostColumns.comments]),
       createdAt: DateTime.parse(map[PostColumns.createdAt] as String),
     );
   }
@@ -50,21 +64,13 @@ class PostModel extends Equatable {
       authorName: authorName,
       authorImageUrl: authorImageUrl,
       imageUrl: imageUrl,
+      imageWidth: imageWidth,
+      imageHeight: imageHeight,
       likesCount: likesCount ?? this.likesCount,
       commentsCount: commentsCount ?? this.commentsCount,
       isLikedByMe: isLikedByMe ?? this.isLikedByMe,
       createdAt: createdAt,
     );
-  }
-
-  static int _readCount(Object? relation) {
-    if (relation is List && relation.isNotEmpty) {
-      final first = relation.first;
-      if (first is Map<String, dynamic>) {
-        return (first['count'] as num?)?.toInt() ?? 0;
-      }
-    }
-    return 0;
   }
 
   @override
@@ -75,6 +81,8 @@ class PostModel extends Equatable {
     authorName,
     authorImageUrl,
     imageUrl,
+    imageWidth,
+    imageHeight,
     likesCount,
     commentsCount,
     isLikedByMe,

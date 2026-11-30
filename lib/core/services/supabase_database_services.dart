@@ -17,8 +17,6 @@ typedef StreamQuery = SupabaseStreamBuilder Function(
   SupabaseStreamFilterBuilder query,
 );
 
-/// Exception خاص بالتطبيق، بدل ربط الطبقات الأعلى
-/// مباشرةً بأخطاء PostgREST.
 class DatabaseException implements Exception {
   final String message;
   final String? code;
@@ -101,7 +99,6 @@ class SupabaseDatabaseServices implements DatabaseServices {
 
       throw DatabaseException(e.message, code: e.code, cause: e);
     } catch (e, st) {
-      // نسجل الأخطاء الأخرى، لكن نحافظ على نوعها الأصلي.
       dev.log(
         '$operation failed with an unexpected error',
         name: 'DatabaseServices',
@@ -113,8 +110,6 @@ class SupabaseDatabaseServices implements DatabaseServices {
     }
   }
 
-  /// يحوّل أخطاء PostgREST داخل الـStream إلى DatabaseException.
-  /// الأخطاء الأخرى يتم تسجيلها وإعادة تمريرها دون تغيير نوعها.
   Stream<T> _guardStream<T>(String operation, Stream<T> stream) {
     return stream.transform(
       StreamTransformer<T, T>.fromHandlers(
@@ -161,7 +156,14 @@ class SupabaseDatabaseServices implements DatabaseServices {
     required WriteFilter filter,
   }) {
     return _guard<void>('update $table', () async {
-      await filter(_db.from(table).update(values));
+      final updated = await filter(_db.from(table).update(values)).select();
+
+      if (updated.isEmpty) {
+        throw const DatabaseException(
+          'No rows were updated.',
+          code: 'no_rows_updated',
+        );
+      }
     });
   }
 

@@ -2,6 +2,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:social_media_app/core/models/post_model.dart';
+import 'package:social_media_app/core/utils/time_ago.dart';
+import 'package:social_media_app/core/views/widgets/full_screen_image_viewer.dart';
 
 class PostItemWidget extends StatelessWidget {
   final PostModel post;
@@ -32,7 +34,11 @@ class PostItemWidget extends StatelessWidget {
             Text(post.text, style: textTheme.bodyLarge),
             if (post.imageUrl case final url?) ...[
               const SizedBox(height: 12),
-              _PostImage(url: url),
+              _PostImage(
+                url: url,
+                aspectRatio: post.imageAspectRatio,
+                onTap: () => showFullScreenImage(context, url),
+              ),
             ],
             const SizedBox(height: 8),
             Row(
@@ -93,7 +99,7 @@ class _PostHeader extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
               Text(
-                DateFormat.jm().format(post.createdAt.toLocal()),
+                formatPostTime(post.createdAt),
                 style: textTheme.labelMedium?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
@@ -108,25 +114,52 @@ class _PostHeader extends StatelessWidget {
 
 class _PostImage extends StatelessWidget {
   final String url;
+  final double? aspectRatio;
+  final VoidCallback onTap;
 
-  const _PostImage({required this.url});
+  const _PostImage({
+    required this.url,
+    required this.aspectRatio,
+    required this.onTap,
+  });
+
+  /// أطول بورتريه مسموح بيه (العرض ÷ الارتفاع).
+  static const double _minRatio = 3 / 4;
+
+  /// أعرض لاندسكيب مسموح بيه.
+  static const double _maxRatio = 16 / 9;
+
+  /// البوستات القديمة اللي مفيهاش أبعاد.
+  static const double _fallbackRatio = 16 / 9;
 
   @override
   Widget build(BuildContext context) {
     final placeholderColor = Theme.of(context).colorScheme.surfaceContainerHighest;
+    final ratio = (aspectRatio ?? _fallbackRatio)
+        .clamp(_minRatio, _maxRatio)
+        .toDouble();
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
-      child: AspectRatio(
-        aspectRatio: 16 / 9,
-        child: CachedNetworkImage(
-          imageUrl: url,
-          fit: BoxFit.cover,
-          memCacheWidth: 1080,
-          placeholder: (_, _) => ColoredBox(color: placeholderColor),
-          errorWidget: (_, _, _) => ColoredBox(
-            color: placeholderColor,
-            child: const Center(child: Icon(Icons.broken_image_outlined)),
+    return Semantics(
+      button: true,
+      label: 'View photo',
+      excludeSemantics: true,
+      onTap: onTap,
+      child: GestureDetector(
+        onTap: onTap,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: AspectRatio(
+            aspectRatio: ratio,
+            child: CachedNetworkImage(
+              imageUrl: url,
+              fit: BoxFit.cover,
+              memCacheWidth: 1080,
+              placeholder: (_, _) => ColoredBox(color: placeholderColor),
+              errorWidget: (_, _, _) => ColoredBox(
+                color: placeholderColor,
+                child: const Center(child: Icon(Icons.broken_image_outlined)),
+              ),
+            ),
           ),
         ),
       ),
